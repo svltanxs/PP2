@@ -1,10 +1,4 @@
-"""Console PhoneBook application for Practice 08.
 
-Uses the existing connect.py/config.py/database.ini files for PostgreSQL access.
-Expected database table: phonebook(id, username, phone).
-Expected SQL routines: pattern_check, upsert_contact, add_many_users,
-get_contacts, and delete_contact.
-"""
 
 import sys
 

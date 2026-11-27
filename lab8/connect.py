@@ -1,21 +1,17 @@
 import psycopg2
 from config import load_config
 
-
-def connect():
-    """Establish and return a database connection."""
+def connect(config):
+    """ Connect to the PostgreSQL database server """
     try:
-        conn = psycopg2.connect(**load_config())
-        return conn
-    except Exception as error:
-        print("Could not connect to the database:", error)
-        return None
+        # connecting to the PostgreSQL server
+        with psycopg2.connect(**config) as conn:
+            print('Connected to the PostgreSQL server.')
+            return conn
+    except (psycopg2.DatabaseError, Exception) as error:
+        print(error)
 
 
-get_connection = connect
-
-if __name__ == "__main__":
-    conn = connect()
-    if conn:
-        print("Connected to the PostgreSQL server.")
-        conn.close()
+if __name__ == '__main__':
+    config = load_config()
+    connect(config)
